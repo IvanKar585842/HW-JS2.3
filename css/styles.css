@@ -1,0 +1,40 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.gallery {
+    display: grid;
+    gap: 15px;
+}
+
+img {
+    width: 100%;
+    height: 200px;
+    background-color: #f0f0f0;
+    object-fit: cover;
+}
+
+/* анімація поки картинка не завантажилась */
+img:not(.loaded) {
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0%   { background-color: #f0f0f0; }
+    50%  { background-color: #e0e0e0; }
+    100% { background-color: #f0f0f0; }
+}
+
+img.loaded {
+    height: auto;
+    animation: none;
+}
